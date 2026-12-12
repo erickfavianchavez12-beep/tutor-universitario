@@ -58,7 +58,7 @@ async function EstadoUsuario() {
       {esAdmin && (
         <Link
           href="/admin"
-          className="block rounded-lg border border-slate-300 px-4 py-2 text-center font-medium hover:bg-slate-50"
+          className="block rounded-lg border border-slate-300 px-4 py-2 text-center font-medium text-slate-800 hover:bg-slate-50"
         >
           Panel de administrador
         </Link>
