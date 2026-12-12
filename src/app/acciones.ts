@@ -41,10 +41,18 @@ export async function solicitarAcceso(
   });
   if (errorCorreo) {
     console.error(errorCorreo);
+    const msg = errorCorreo.message.toLowerCase();
+    let motivo = "Espera un minuto y vuelve a intentarlo.";
+    if (msg.includes("rate limit") || errorCorreo.status === 429) {
+      motivo = "Se alcanzó el límite de correos por hora. Intenta de nuevo más tarde.";
+    } else if (msg.includes("seconds")) {
+      motivo = "Ya te enviamos un enlace hace poco. Espera un minuto antes de pedir otro.";
+    } else if (msg.includes("signups not allowed") || msg.includes("signup")) {
+      motivo = "El registro de nuevos usuarios está desactivado en Supabase.";
+    }
     return {
       ok: false,
-      mensaje:
-        "Tu solicitud quedó registrada, pero no se pudo enviar el correo. Espera un minuto y vuelve a intentarlo.",
+      mensaje: `Tu solicitud quedó registrada, pero no se pudo enviar el correo. ${motivo} (Detalle: ${errorCorreo.message})`,
     };
   }
 
